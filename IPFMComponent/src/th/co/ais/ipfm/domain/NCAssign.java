@@ -30,35 +30,35 @@ public class NCAssign implements Serializable{
 	@Column(name="ROW_ID",nullable=false,length=50)
 	private String rowId;
 
-	public String getPrgId() {
+	public String getPrgId() { // DMAP Comment : Dead Code Detected - The Following Method has no reference getPrgId
 		return prgId;
 	}
 
-	public void setPrgId(String prgId) {
+	public void setPrgId(String prgId) { // DMAP Comment : Dead Code Detected - The Following Method has no reference setPrgId
 		this.prgId = prgId;
 	}
 
-	public String getAsgTo() {
+	public String getAsgTo() { // DMAP Comment : Dead Code Detected - The Following Method has no reference getAsgTo
 		return asgTo;
 	}
 
-	public void setAsgTo(String asgTo) {
+	public void setAsgTo(String asgTo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference setAsgTo
 		this.asgTo = asgTo;
 	}
 
-	public String getJobSts() {
+	public String getJobSts() { // DMAP Comment : Dead Code Detected - The Following Method has no reference getJobSts
 		return jobSts;
 	}
 
-	public void setJobSts(String jobSts) {
+	public void setJobSts(String jobSts) { // DMAP Comment : Dead Code Detected - The Following Method has no reference setJobSts
 		this.jobSts = jobSts;
 	}
 
-	public String getRowId() {
+	public String getRowId() { // DMAP Comment : Dead Code Detected - The Following Method has no reference getRowId
 		return rowId;
 	}
 
-	public void setRowId(String rowId) {
+	public void setRowId(String rowId) { // DMAP Comment : Dead Code Detected - The Following Method has no reference setRowId
 		this.rowId = rowId;
 	}
 	
@@ -85,4 +85,12 @@ public class NCAssign implements Serializable{
 
 
 
+
+/**
+DMAP DATA TYPE TIPS: 
+prgId | prg_id | NA | NA | java.lang.String | NA
+asgTo | asg_to | NA | NA | java.lang.String | NA
+jobSts | job_sts | NA | NA | java.lang.String | NA
+rowId | row_id | NA | NA | java.lang.String | NA
+**/
 

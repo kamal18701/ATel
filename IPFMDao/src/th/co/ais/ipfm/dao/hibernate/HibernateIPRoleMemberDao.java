@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.util.ArrayList;
@@ -19,7 +20,7 @@ import th.co.ais.ipfm.domain1.IpUser;
 public class HibernateIPRoleMemberDao extends HibernateGenericDao<IpRoleMember> implements IPRoleMemberDao {
 
 	@Override
-	public IpRoleMember addIpRoleMembers(IpRoleMember ipRoleMember) throws DataAccessException {
+	public IpRoleMember addIpRoleMembers(IpRoleMember ipRoleMember) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference addIpRoleMembers
 		
 		try {
 			insert(ipRoleMember);
@@ -31,7 +32,7 @@ public class HibernateIPRoleMemberDao extends HibernateGenericDao<IpRoleMember> 
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public List<IpRoleMember> findIpRoleMembersByUserId(String userId) throws DataAccessException {
+	public List<IpRoleMember> findIpRoleMembersByUserId(String userId) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference findIpRoleMembersByUserId
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpRoleMember> result = new ArrayList<IpRoleMember>();
 		if (userId==null || userId.trim().length()==0) return result;
@@ -39,6 +40,11 @@ public class HibernateIPRoleMemberDao extends HibernateGenericDao<IpRoleMember> 
 		sql.append("select t from IpRoleMember t " +
 				"where t.userId = '"+userId+"' " +
 				"order by t.roleId ");
+/**
+DMAP TAG: Query converted but found same: Identifier367
+DMAP ConvertedQuery - select t from IpRoleMember t  where t.userId = ' userId '  order by t.roleId 
+**/
+
 		result = session.createQuery(sql.toString()).list();
 		Hibernate.initialize(result);
 		System.out.println("findIpRoleMembersByUserId result = " + result.size());
@@ -55,8 +61,13 @@ public class HibernateIPRoleMemberDao extends HibernateGenericDao<IpRoleMember> 
 		sql.append("from ip_role_member a,ip_user b ");
 		sql.append("where a.role_id = '"+roleId+"'");
 		sql.append("and a.user_id = b.user_id ");
-		sql.append("and sysdate between b.effective_date and nvl(b.expire_date,sysdate) + 1 order by b.user_name");
+sql.append("and now() AT TIME ZONE current_setting('TIMEZONE') between b.effective_date and nvl(b.expire_date, sysdate) + 1 order by b.user_name"); /*DMAP Converted Line */
 		
+/**
+DMAP TAG: Query converted: Identifier366
+DMAP ConvertedQuery - select a.role_id as role_id ,a.user_id as user_id ,b.user_name as user_name,b.position as position , b.dept as dept, b.team_id,b.team_name  from ip_role_member a,ip_user b  where a.role_id = ' roleId ' and a.user_id = b.user_id  and now() AT TIME ZONE current_setting('TIMEZONE') between b.effective_date and nvl(b.expire_date, sysdate) + 1 order by b.user_name 
+**/
+
 		List list = session.createSQLQuery(sql.toString()).addScalar("role_id").addScalar("user_id").addScalar("user_name")
 		.addScalar("position").addScalar("dept").addScalar("team_id").addScalar("team_name").list();
 		Iterator iter = list.iterator();
@@ -79,25 +90,40 @@ public class HibernateIPRoleMemberDao extends HibernateGenericDao<IpRoleMember> 
 	}
 
 	@Override
-	public String getCheckExistingDataRole(IpRoleMember ipRoleMember)throws DataAccessException {
+	public String getCheckExistingDataRole(IpRoleMember ipRoleMember)throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getCheckExistingDataRole
 		Session session = getSessionFactory().getCurrentSession();
+/**
+DMAP TAG: Query converted but found same: Identifier365
+DMAP ConvertedQuery - select 'Found' AS result from ip_role_member where user_id = ' ipRoleMember.getUserId() ' and role_id = ' ipRoleMember.getRoleId() ' 
+**/
+
 		String result =  (String) session.createSQLQuery("  select 'Found' AS result  from ip_role_member where user_id = '"+ipRoleMember.getUserId()+"' and role_id = '"+ipRoleMember.getRoleId()+"' ")
 				.addScalar("result", Hibernate.STRING).uniqueResult();
 		return result;
 	}
 	
 	@Override
-	public List<IpRoleMember> deleteRole(String roleId,String userId)throws DataAccessException {
+	public List<IpRoleMember> deleteRole(String roleId,String userId)throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference deleteRole
 		Session session = getSessionFactory().getCurrentSession();
-		SQLQuery sqlQuery  =  session.createSQLQuery(" DELETE IP_ROLE_MEMBER where user_id = '"+userId+"' and role_id = '"+roleId+"'");
+/**
+DMAP TAG: Query converted: Identifier364
+DMAP ConvertedQuery - DELETE FROM IP_ROLE_MEMBER where user_id = ' userId ' and role_id = ' roleId '
+**/
+
+SQLQuery sqlQuery = session.createSQLQuery("DELETE FROM IP_ROLE_MEMBER where user_id = '"+userId+"' and role_id = '"+roleId+"'"); /*DMAP Converted Line */
 		sqlQuery.executeUpdate();  
 		List<IpRoleMember> roleDataList = getRoleDataList(roleId);
 		return roleDataList;
 	}
 
 	@Override
-	public String checkRole(String userId) throws DataAccessException {
+	public String checkRole(String userId) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference checkRole
 		Session session = getSessionFactory().getCurrentSession();
+/**
+DMAP TAG: Query converted but found same: Identifier363
+DMAP ConvertedQuery - select 'Found' AS result from ip_role_member where user_id =' userId ' and role_id = 'R01' 
+**/
+
 		String result =  (String) session.createSQLQuery("  select 'Found' AS  result  from ip_role_member where user_id ='"+userId+"' and role_id = 'R01' ")
 				.addScalar("result", Hibernate.STRING).uniqueResult();
 		return result;

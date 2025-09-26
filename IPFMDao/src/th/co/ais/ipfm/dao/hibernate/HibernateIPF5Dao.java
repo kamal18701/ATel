@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.util.List;
@@ -21,13 +22,18 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 	public String getSubUrNo(String urNo) {
 		Session session = getSessionFactory().getCurrentSession();
 		System.out.println("Find Sub Ur For URNO >> "+urNo);
-		String subUrNo =  (String) session.createSQLQuery("SELECT NVL(MAX(T1.SUB_UR_NO),0) AS MAX_SUB_UR_NO FROM IP_UR_F5 T1 WHERE T1.UR_NO='"+urNo.trim()+"'")
+/**
+DMAP TAG: Query converted: Identifier275
+DMAP ConvertedQuery - SELECT coalesce(MAX(T1.SUB_UR_NO), 0) AS MAX_SUB_UR_NO FROM IP_UR_F5 T1 WHERE T1.UR_NO=' urNo.trim() '
+**/
+
+String subUrNo = (String) session.createSQLQuery("SELECT coalesce(MAX(T1.SUB_UR_NO), 0) AS MAX_SUB_UR_NO FROM IP_UR_F5 T1 WHERE T1.UR_NO='"+urNo.trim()+"'") /*DMAP Converted Line */
 				.addScalar("MAX_SUB_UR_NO", Hibernate.STRING).uniqueResult();
 		return subUrNo;
 	}
 
 	@Override
-	public List<IpUrF5> findByURNo(String urno) {
+	public List<IpUrF5> findByURNo(String urno) { // DMAP Comment : Dead Code Detected - The Following Method has no reference findByURNo
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpUrF5.class);
 		criteria.add(Restrictions.eq("id.urNo", urno));
@@ -39,7 +45,7 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 	}
 
 	@Override
-	public IpUrF5 getID(IpUrF5Id id) {
+	public IpUrF5 getID(IpUrF5Id id) { // DMAP Comment : Dead Code Detected - The Following Method has no reference getID
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpUrF5.class);
 		criteria.add(Restrictions.eq("id", id));
@@ -48,7 +54,7 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 	}
 
 	@Override
-	public List<IpMasterTable> getProperty(String refTable){
+	public List<IpMasterTable> getProperty(String refTable){ // DMAP Comment : Dead Code Detected - The Following Method has no reference getProperty
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpMasterTable.class);
 		criteria.add(Restrictions.eq("id.refTable", refTable));
@@ -57,7 +63,7 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 	}
 
 	@Override
-	public List<IpvRetriveF5> retriveF5(String vip, String port, String urNo) {
+	public List<IpvRetriveF5> retriveF5(String vip, String port, String urNo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference retriveF5
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpvRetriveF5.class);
 		criteria.add(Restrictions.eq("ipAddress", vip));
@@ -66,37 +72,60 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 		return criteria.list();
 	}
 	@Override
-	public void cancelImpact(String urNo) {
+	public void cancelImpact(String urNo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference cancelImpact
 		Session session = getSessionFactory().getCurrentSession();
 		String sql = "UPDATE IP_UR_F5 set IS_IMPACT='N' WHERE UR_NO=?";
+/**
+DMAP TAG: Query converted but found same: Identifier274
+DMAP ConvertedQuery - UPDATE IP_UR_F5 set IS_IMPACT='N' WHERE UR_NO=?
+**/
+
 		session.createSQLQuery(sql).setString(0, urNo).executeUpdate();
 		
 	}
 	@Override
-	public void deleteByUrNo(String urNo) {
+	public void deleteByUrNo(String urNo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference deleteByUrNo
 		Session session = getSessionFactory().getCurrentSession();
 		String sql = "DELETE FROM IP_UR_F5 F5 WHERE F5.UR_NO=?";
+/**
+DMAP TAG: Query converted but found same: Identifier273
+DMAP ConvertedQuery - DELETE FROM IP_UR_F5 F5 WHERE F5.UR_NO=?
+**/
+
 		session.createSQLQuery(sql).setString(0, urNo).executeUpdate();
 		
 	}
 
 	@Override
-	public void delete(String urNo, String subUrNo) {
+	public void delete(String urNo, String subUrNo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference delete
 		Session session = getSessionFactory().getCurrentSession();
 		String sql = "DELETE FROM IP_UR_F5 FW WHERE FW.UR_NO=? AND FW.SUB_UR_NO IN ("+subUrNo+")";
+/**
+DMAP TAG: Query converted but found same: Identifier272
+DMAP ConvertedQuery - DELETE FROM IP_UR_F5 FW WHERE FW.UR_NO=? AND FW.SUB_UR_NO IN ( subUrNo )
+**/
+
 		session.createSQLQuery(sql).setString(0, urNo).executeUpdate();
 		
 	}
 	
 	@Override
-	public void updateSubUrStatus(IpUrF5Id id, String status,IpUser user) {
+	public void updateSubUrStatus(IpUrF5Id id, String status,IpUser user) { // DMAP Comment : Dead Code Detected - The Following Method has no reference updateSubUrStatus
 		Session session = getSessionFactory().getCurrentSession();
 		StringBuffer sql = new StringBuffer();
 		sql.append("update IP_UR_F5 ");
 		sql.append("set SUB_UR_STATUS=? ");
 		sql.append(" , UPDATE_BY=? ");
-		sql.append(" , UPDATE_DATE=SYSDATE ");
+sql.append(", UPDATE_DATE=statement_timestamp()"); /*DMAP Converted Line */
 		sql.append("where (SUB_UR_NO=? and UR_NO=?)");
+/**
+DMAP TAG: Query converted: Identifier271
+DMAP DATA TYPE TIPS:
+update_date | DATE | TIMESTAMP WITHOUT TIME ZONE | JAVA.SQL.TIMESTAMP
+
+DMAP ConvertedQuery - update IP_UR_F5  set SUB_UR_STATUS=?   , UPDATE_BY=?  , UPDATE_DATE=statement_timestamp() where (SUB_UR_NO=? and UR_NO=?)
+**/
+
 		session.createSQLQuery(sql.toString())
 			.setString(0, status)
 			.setString(1, user.getUserId())
@@ -106,11 +135,16 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 	}
 	
 	@Override
-	public void commitSubURDelete(String urNo, String changeType) {
+	public void commitSubURDelete(String urNo, String changeType) { // DMAP Comment : Dead Code Detected - The Following Method has no reference commitSubURDelete
 		Session session = getSessionFactory().getCurrentSession();
 		StringBuffer deleteSQL = new StringBuffer();
 		deleteSQL.append("DELETE from IP_UR_F5 "); 
 		deleteSQL.append("WHERE (UR_NO=?) AND (CHANGE_TYPE=?) ");
+/**
+DMAP TAG: Query converted but found same: Identifier270
+DMAP ConvertedQuery - DELETE from IP_UR_F5  WHERE (UR_NO=?) AND (CHANGE_TYPE=?) 
+**/
+
 		session.createSQLQuery(deleteSQL.toString())
 			.setString(0, urNo)
 			.setString(1, changeType)
@@ -119,12 +153,17 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 	}
 
 	@Override
-	public void commitSubURUpdate(String urNo, String changeType) {
+	public void commitSubURUpdate(String urNo, String changeType) { // DMAP Comment : Dead Code Detected - The Following Method has no reference commitSubURUpdate
 		Session session = getSessionFactory().getCurrentSession();
 		StringBuffer updateSQL = new StringBuffer();
 		updateSQL.append("UPDATE IP_UR_F5 "); 
-		updateSQL.append("SET CHANGE_TYPE='' ");
+updateSQL.append("SET NULLIF(CAST(CHANGE_TYPE AS text), '') IS NULL"); /*DMAP Converted Line */
 		updateSQL.append("WHERE (UR_NO=?) AND (CHANGE_TYPE=?) "); 
+/**
+DMAP TAG: Query converted: Identifier269
+DMAP ConvertedQuery - UPDATE IP_UR_F5  SET NULLIF(CAST(CHANGE_TYPE AS text), '') IS NULL  WHERE (UR_NO=?) AND (CHANGE_TYPE=?) 
+**/
+
 		session.createSQLQuery(updateSQL.toString())
 			.setString(0, urNo)
 			.setString(1, changeType)
@@ -134,7 +173,7 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 	}
 
 	@Override
-	public List<IpUrF5> waitDeleteUr(String urNo) {
+	public List<IpUrF5> waitDeleteUr(String urNo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference waitDeleteUr
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpUrF5.class);
 		criteria.add(Restrictions.eq("id.urNo", urNo));
@@ -143,7 +182,7 @@ public class HibernateIPF5Dao extends HibernateGenericDao<IpUrF5> implements IIP
 	}
 
 	@Override
-	public IpUrF5 fineIpUrF5(String urNo,String subUrNo) {
+	public IpUrF5 fineIpUrF5(String urNo,String subUrNo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference fineIpUrF5
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpUrF5.class);
 		criteria.add(Restrictions.eq("id.urNo", urNo));

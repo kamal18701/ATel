@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.text.DateFormat;
@@ -29,10 +30,15 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 
 	@SuppressWarnings({ "deprecation" })
 	@Override
-	public String getURNo() throws DataAccessException {
+	public String getURNo() throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getURNo
 		Session session = getSessionFactory().getCurrentSession();
 		
-		String urNo =  (String) session.createSQLQuery(" select 'IP' || TO_CHAR(SYSDATE,'YYYY') || '-' || LPAD(nvl(max(to_number(substr(t.ur_no,8))+1),1) ,6,'0') as urNo from ip_ur_ip_detail t where substr(t.ur_no,0,6) = 'IP'||TO_CHAR(SYSDATE,'YYYY') ")
+/**
+DMAP TAG: Query converted: Identifier159
+DMAP ConvertedQuery - select CONCAT('IP', TO_CHAR(statement_timestamp(), 'YYYY') , '-' , LPAD(coalesce(max((oracle.substr(CAST(t.ur_no AS text), 8))::numeric +1), CAST(1 AS text)), 6, '0') ) as urNo from ip_ur_ip_detail t WHERE oracle.substr(t.ur_no, 0, 6) = CONCAT('IP', TO_CHAR(statement_timestamp(), 'YYYY'))
+**/
+
+String urNo = (String) session.createSQLQuery("select CONCAT('IP', TO_CHAR(statement_timestamp(), 'YYYY') , '-' , LPAD(coalesce(max((oracle.substr(CAST(t.ur_no AS text), 8))::numeric +1), CAST(1 AS text)), 6, '0') ) as urNo from ip_ur_ip_detail t WHERE oracle.substr(t.ur_no, 0, 6) = CONCAT('IP', TO_CHAR(statement_timestamp(), 'YYYY'))") /*DMAP Converted Line */
 //		String urNo =  (String) session.createSQLQuery(" SELECT 'IP' || TO_CHAR(SYSDATE,'YYYY') || '-' || LPAD(UR_IP_SEQ.NEXTVAL ,6,'0') as urNo  FROM DUAL ")
 				.addScalar("urNo", Hibernate.STRING).uniqueResult();
 		return urNo;
@@ -40,15 +46,20 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 	
 	@SuppressWarnings({ "deprecation" })
 	@Override
-	public String getTempURNo() throws DataAccessException {
+	public String getTempURNo() throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getTempURNo
 		Session session = getSessionFactory().getCurrentSession();
-		String TempurNo =  (String) session.createSQLQuery("  SELECT 'T' || TO_CHAR(SYSDATE,'YYYY') || LPAD(TEMP_UR_SEQ.NEXTVAL ,6,'0') as urNo FROM DUAL ")
+/**
+DMAP TAG: Query converted: Identifier158
+DMAP ConvertedQuery - SELECT CONCAT('T', TO_CHAR(statement_timestamp(), 'YYYY') , LPAD(nextvalCAST(('temp_ur_seq') AS text), 6, '0'::text) ) as urNo
+**/
+
+String TempurNo = (String) session.createSQLQuery("SELECT CONCAT('T', TO_CHAR(statement_timestamp(), 'YYYY') , LPAD(nextvalCAST(('temp_ur_seq') AS text), 6, '0'::text) ) as urNo") /*DMAP Converted Line */
 				.addScalar("urNo", Hibernate.STRING).uniqueResult();
 		return TempurNo;
 	}
 
 	@Override
-	public IpUrIpDetail getIPUrIpDetail(String urNo) throws DataAccessException {
+	public IpUrIpDetail getIPUrIpDetail(String urNo) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getIPUrIpDetail
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpUrIpDetail.class);
 		
@@ -59,7 +70,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 	}
 
 	@Override
-	public int countSearchUR(IpUrIpDetail ipUrIpDetail)throws DataAccessException {
+	public int countSearchUR(IpUrIpDetail ipUrIpDetail)throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference countSearchUR
 			Session session = getSessionFactory().getCurrentSession();
 			Criteria criteria = session.createCriteria(IpUrIpDetail.class);
 			//criteria.add(Restrictions.eq("ur", parameterGroup));
@@ -70,7 +81,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public List<IpUrIpDetail> searchUR(IpUrIpDetail ipUrIpDetail, IpUser ipUser)throws DataAccessException {
+	public List<IpUrIpDetail> searchUR(IpUrIpDetail ipUrIpDetail, IpUser ipUser)throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference searchUR
 		System.out.println(">>>>>>searchUR");
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpUrIpDetail> ipUrIpDetailList = new ArrayList<IpUrIpDetail>();
@@ -89,42 +100,57 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 					sql.append(" OR (A.UR_NO IN ( ");
 					sql.append(" SELECT DISTINCT t1.UR_NO ");
 					sql.append(" FROM IP_UR_ACTION t1 ");
-					sql.append(" WHERE INSTR(';'||t1.ACTION_USER_ID||';',';"+ipUser.getUserId()+";')>0");
+sql.append("WHERE INSTR( CONCAT(';', t1.ACTION_USER_ID, ';') ,' ;"+ipUser.getUserId()+";')>0"); /*DMAP Converted Line */
 					sql.append(" )) ");
 					sql.append(" OR (A.UR_NO IN ( ");
 					sql.append(" SELECT DISTINCT t2.UR_NO  ");
 					sql.append(" FROM IP_UR_ACTION_HISTORY t2 ");
-					sql.append(" WHERE INSTR(';'||t2.ACTION_USER_ID||';',';"+ipUser.getUserId()+";')>0");
+sql.append("WHERE INSTR( CONCAT(';', t2.ACTION_USER_ID, ';') ,' ;"+ipUser.getUserId()+";')>0"); /*DMAP Converted Line */
 					sql.append(" )) ");
 					sql.append(" OR (A.REQ_USER_ID IN ( ");
 					sql.append(" SELECT DISTINCT t3.USER_ID  ");
 					sql.append(" FROM IP_USER t3 ");
 					sql.append(" WHERE t3.MANAGER_ID='"+ipUser.getUserId()+"'");
 				    sql.append(" )) ");
+/**
+DMAP TAG: Query converted: Identifier157
+DMAP ConvertedQuery - SELECT DISTINCT a.UR_NO,a.UR_TYPE,a.SUBJECT,a.UR_STATUS, a.REQ_USER_ID,a.REQ_NAME, to_char(a.REQ_DATE,'dd/MM/yyyy HH24:mi:ss') as REQ_DATE,a.OVER_SLA,a.UR_STATUS_NAME FROM ( SELECT A.UR_NO,A.UR_TYPE,A.SUBJECT,A.UR_STATUS,A.REQ_USER_ID,A.REQ_NAME,A.REQ_DATE,OVER_SLA,A.UR_STATUS_NAME  FROM IP_UR_IP_DETAIL A  WHERE 1 = 1   AND (   A.REQ_USER_ID =' ipUser.getUserId() '  OR A.REQ_TEAM =' ipUser.getTeamId() '  OR (A.UR_NO IN (  SELECT DISTINCT t1.UR_NO  FROM IP_UR_ACTION t1  WHERE INSTR( CONCAT(';', t1.ACTION_USER_ID, ';') ,' ; ipUser.getUserId() ;')>0  ))   OR (A.UR_NO IN (  SELECT DISTINCT t2.UR_NO  FROM IP_UR_ACTION_HISTORY t2  WHERE INSTR( CONCAT(';', t2.ACTION_USER_ID, ';') ,' ; ipUser.getUserId() ;')>0  ))   OR (A.REQ_USER_ID IN (  SELECT DISTINCT t3.USER_ID  FROM IP_USER t3  WHERE t3.MANAGER_ID=' ipUser.getUserId() '  ))   )   ) A  where NULLIF(CAST(a.UR_NO AS text), '') IS NOT NULL   ORDER BY 1,2,3 
+**/
+
+/**
+**/
+
 				    sql.append(" ) ");
 					
 				}
 				System.out.println("TEST > ");
 				if(!"".equals(ipUrIpDetail.getUrNo()) && ipUrIpDetail.getUrNo()!=null){
+
 				sql.append(" AND upper(A.UR_NO) LIKE '%"+ipUrIpDetail.getUrNo().trim().toUpperCase()+"%'");
 				System.out.println(">>>>>" + " AND upper(A.UR_NO) LIKE '%"+ipUrIpDetail.getUrNo().trim().toUpperCase()+"%'");
 				}
 				if(!"".equals(ipUrIpDetail.getUrType()) && ipUrIpDetail.getUrType()!=null){
+
 				sql.append(" AND A.UR_TYPE ='"+ipUrIpDetail.getUrType().trim()+"'");
 				}
 				if(!"".equals(ipUrIpDetail.getReqName()) && ipUrIpDetail.getReqName()!=null){
+
 					sql.append(" AND upper(A.REQ_USER_ID) ='"+ipUrIpDetail.getReqName().toUpperCase().trim()+"'");
 				}
 				if(!"".equals(ipUrIpDetail.getUrStatus()) && ipUrIpDetail.getUrStatus()!=null){
+
 				sql.append(" AND upper(A.UR_STATUS) ='"+ipUrIpDetail.getUrStatus().trim()+"'");
 				}
 				if(!"".equals(ipUrIpDetail.getSubject()) && ipUrIpDetail.getSubject()!=null){
+
 				sql.append(" AND upper(A.SUBJECT) LIKE '%"+ipUrIpDetail.getSubject().toUpperCase().trim()+"%'"); 
 				}
 				if(!"".equals(ipUrIpDetail.getProjId())&& ipUrIpDetail.getProjId()!=null){
+
 				sql.append(" AND upper(A.PROJ_ID) LIKE '%"+ipUrIpDetail.getProjId().toUpperCase().trim()+"%'");
 				}
 				if(!"".equals(ipUrIpDetail.getProjName()) && ipUrIpDetail.getProjName()!=null){
+
 				sql.append(" AND upper(A.PROJ_NAME) LIKE '%"+ipUrIpDetail.getProjName().toUpperCase().trim()+"%'"); 
 				}
 				if(!"".equals(ipUrIpDetail.getReqDate()) && ipUrIpDetail.getReqDate()!=null){
@@ -137,9 +163,11 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 						e.printStackTrace();
 					}
 					sql.append(" AND TO_CHAR(A.REQ_DATE,'yyyyMMdd') >= '"+reqDate+"' "); 
+
 					sql.append(" AND TO_CHAR(A.REQ_DATE,'yyyyMMdd') <= '"+reqDateTo+"' "); 
 				}
 				if("2".equals(ipUrIpDetail.getOverSla())){
+
 				 sql.append(" AND A.OVER_SLA = 'Y'"); 
 				}
 		}
@@ -147,6 +175,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 			&& ("".equals(ipUrIpDetail.getProjName()) || ipUrIpDetail.getProjName()==null)) {
 			if("NC".equals(ipUrIpDetail.getUrType()) || IPFMUtils.ifBlank(ipUrIpDetail.getUrType(), "").trim().length()==0){
 				if(IPFMUtils.ifBlank(ipUrIpDetail.getUrType(), "").trim().length()==0){
+
 				 sql.append(" UNION ALL ");
 				}
 				sql.append(" SELECT A.UR_NO,A.UR_TYPE,A.REQ_SUBJECT SUBJECT,A.UR_STATUS,A.REQ_USER_ID,A.REQ_USER_NAME REQ_NAME,A.REQ_DATE,OVER_SLA,A.UR_STATUS_NAME ");	   
@@ -160,23 +189,25 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 					sql.append(" OR (A.UR_NO IN ( ");
 					sql.append(" SELECT DISTINCT t1.UR_NO ");
 					sql.append(" FROM IP_UR_ACTION t1 ");
-					sql.append(" WHERE INSTR(';'||t1.ACTION_USER_ID||';',';"+ipUser.getUserId()+";')>0");
+sql.append("WHERE INSTR( CONCAT(';', t1.ACTION_USER_ID, ';') ,' ;"+ipUser.getUserId()+";')>0"); /*DMAP Converted Line */
 					sql.append(" )) ");
 					sql.append(" OR (A.UR_NO IN ( ");
 					sql.append(" SELECT DISTINCT t2.UR_NO ");
 					sql.append(" FROM IP_UR_ACTION_HISTORY t2 ");
-					sql.append(" WHERE INSTR(';'||t2.ACTION_USER_ID||';',';"+ipUser.getUserId()+";')>0");
+sql.append("WHERE INSTR( CONCAT(';', t2.ACTION_USER_ID, ';') ,' ;"+ipUser.getUserId()+";')>0"); /*DMAP Converted Line */
 					sql.append(" )) ");
 					sql.append(" OR (A.REQ_USER_ID IN ( ");
 					sql.append(" SELECT DISTINCT t3.USER_ID ");
 					sql.append(" FROM IP_USER t3 ");
 					sql.append(" WHERE t3.MANAGER_ID='"+ipUser.getUserId()+"'");
 				    sql.append(" )) ");
+
 				    sql.append(" ) ");
 					
 				}
 				
 				if(!"".equals(ipUrIpDetail.getUrNo()) && ipUrIpDetail.getUrNo()!=null){
+
 					sql.append(" AND upper(A.UR_NO) LIKE '%"+ipUrIpDetail.getUrNo().trim().toUpperCase()+"%'");
 				}
 				if(!"".equals(ipUrIpDetail.getUrStatus()) && ipUrIpDetail.getUrStatus()!=null){
@@ -193,6 +224,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 //						
 //						//sql.append(" AND ((A.UR_STATUS = 'REJECT_PM') OR (A.UR_STATUS = 'WAIT_USER'))");
 //					}else{
+
 						sql.append(" AND A.UR_STATUS = '"+ipUrIpDetail.getUrStatus()+"' ");
 //					}
 //						if (ipUrIpDetail.getUrStatus()!=null && !ipUrIpDetail.getUrStatus().equalsIgnoreCase("DEL") && !ipUrIpDetail.getUrStatus().equalsIgnoreCase("WAIT_CONFIG")) {
@@ -212,9 +244,11 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 //					sql.append(" AND A.UR_NO IN (SELECT DISTINCT T.UR_NO FROM IP_UR_ACTION T WHERE T.UR_TYPE='NC' ) ");
 				}
 				if(!"".equals(ipUrIpDetail.getReqName()) && ipUrIpDetail.getReqName()!=null){
+
 					sql.append(" AND upper(A.REQ_USER_ID) ='"+ipUrIpDetail.getReqName().toUpperCase().trim()+"'");
 				}
 				if(!"".equals(ipUrIpDetail.getSubject()) && ipUrIpDetail.getSubject()!=null){
+
 					sql.append(" AND upper(A.REQ_SUBJECT) LIKE '%"+ipUrIpDetail.getSubject().toUpperCase().trim()+"%'");
 				}
 				if(!"".equals(ipUrIpDetail.getReqDate()) &&  ipUrIpDetail.getReqDate()!=null 
@@ -228,9 +262,11 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 						e.printStackTrace();
 					}
 					sql.append(" AND TO_CHAR(A.REQ_DATE,'yyyyMMdd') >= '"+reqDate+"' "); 
+
 					sql.append(" AND TO_CHAR(A.REQ_DATE,'yyyyMMdd') <= '"+reqDateTo+"' "); 
 				}
 				if("2".equals(ipUrIpDetail.getOverSla())){
+
 					 sql.append(" AND A.OVER_SLA = 'Y'"); 
 				}
 				
@@ -241,11 +277,13 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 //                sql.append(" left outer join ip_info i on (i.ip_address = r.level1_start) ");
                  
 		  
-		sql.append(" where a.UR_NO is not null ");
+sql.append("where NULLIF(CAST(a.UR_NO AS text), '') IS NOT NULL"); /*DMAP Converted Line */
 		if(!"".equals(ipUrIpDetail.getHostName()) && ipUrIpDetail.getHostName()!=null){
-			sql.append(" and a.ur_no in (select i.ur_refer from ip_info i where upper(i.host_name) like upper('%"+ipUrIpDetail.getHostName()+"%')) ");
+
+sql.append(" and a.ur_no in (select i.ur_refer from ip_info i where upper(i.host_name) like upper('%"+ipUrIpDetail.getHostName()+"%')) "); /*DMAP Converted Line */
 		}
                
+
 		sql.append(" ORDER BY 1,2,3 ");
 		
 		if((ipUrIpDetail.getIpCriteria() != null && !ipUrIpDetail.getIpCriteria().equals("")) 
@@ -455,6 +493,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 		}
 		
 		System.out.println(sql.toString());
+
 		List dataList =  session.createSQLQuery(sql.toString()).list();
 		Iterator iter = dataList.iterator();
 		IpUrIpDetail objIPUrIpDetail;
@@ -508,7 +547,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 	
 	@SuppressWarnings("unchecked")
 	@Override
-	public List<IpUrIpDetail> searchUR(IpUrIpDetail ipUrIpDetail, String subUrPack,IpUser ipUser)throws DataAccessException {
+	public List<IpUrIpDetail> searchUR(IpUrIpDetail ipUrIpDetail, String subUrPack,IpUser ipUser)throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference searchUR
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpUrIpDetail> ipUrIpDetailList = new ArrayList<IpUrIpDetail>();
 		StringBuffer sql = new StringBuffer();
@@ -526,42 +565,57 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 					sql.append(" OR (A.UR_NO IN ( ");
 					sql.append(" SELECT DISTINCT t1.UR_NO ");
 					sql.append(" FROM IP_UR_ACTION t1 ");
-					sql.append(" WHERE INSTR(';'||t1.ACTION_USER_ID||';',';"+ipUser.getUserId()+";')>0");
+sql.append("WHERE INSTR( CONCAT(';', t1.ACTION_USER_ID, ';') ,' ;"+ipUser.getUserId()+";')>0"); /*DMAP Converted Line */
 					sql.append(" )) ");
 					sql.append(" OR (A.UR_NO IN ( ");
 					sql.append(" SELECT DISTINCT t2.UR_NO  ");
 					sql.append(" FROM IP_UR_ACTION_HISTORY t2 ");
-					sql.append(" WHERE INSTR(';'||t2.ACTION_USER_ID||';',';"+ipUser.getUserId()+";')>0");
+sql.append("WHERE INSTR( CONCAT(';', t2.ACTION_USER_ID, ';') ,' ;"+ipUser.getUserId()+";')>0"); /*DMAP Converted Line */
 					sql.append(" )) ");
 					sql.append(" OR (A.REQ_USER_ID IN ( ");
 					sql.append(" SELECT DISTINCT t3.USER_ID  ");
 					sql.append(" FROM IP_USER t3 ");
 					sql.append(" WHERE t3.MANAGER_ID='"+ipUser.getUserId()+"'");
 				    sql.append(" )) ");
+/**
+DMAP TAG: Query converted: Identifier136
+DMAP ConvertedQuery - SELECT DISTINCT a.UR_NO,a.UR_TYPE,a.SUBJECT,a.UR_STATUS, a.REQ_USER_ID,a.REQ_NAME,to_char(a.REQ_DATE,'dd/MM/yyyy HH24:mi:ss') as REQ_DATE,a.OVER_SLA,a.UR_STATUS_NAME FROM ( SELECT A.UR_NO,A.UR_TYPE,A.SUBJECT,A.UR_STATUS,A.REQ_USER_ID,A.REQ_NAME,A.REQ_DATE,OVER_SLA,A.UR_STATUS_NAME  FROM IP_UR_IP_DETAIL A  WHERE 1 = 1   AND (   A.REQ_USER_ID =' ipUser.getUserId() '  OR A.REQ_TEAM =' ipUser.getTeamId() '  OR (A.UR_NO IN (  SELECT DISTINCT t1.UR_NO  FROM IP_UR_ACTION t1  WHERE INSTR( CONCAT(';', t1.ACTION_USER_ID, ';') ,' ; ipUser.getUserId() ;')>0  ))   OR (A.UR_NO IN (  SELECT DISTINCT t2.UR_NO  FROM IP_UR_ACTION_HISTORY t2  WHERE INSTR( CONCAT(';', t2.ACTION_USER_ID, ';') ,' ; ipUser.getUserId() ;')>0  ))   OR (A.REQ_USER_ID IN (  SELECT DISTINCT t3.USER_ID  FROM IP_USER t3  WHERE t3.MANAGER_ID=' ipUser.getUserId() '  ))   )   ) A  where NULLIF(CAST(a.UR_NO AS text), '') IS NOT NULL   ORDER BY 1,2,3 
+**/
+
+/**
+**/
+
 				    sql.append(" ) ");
 					
 				}
 				System.out.println("TEST > ");
 				if(!"".equals(ipUrIpDetail.getUrNo()) && ipUrIpDetail.getUrNo()!=null){
+
 				sql.append(" AND upper(A.UR_NO) LIKE '%"+ipUrIpDetail.getUrNo().trim().toUpperCase()+"%'");
 				System.out.println(">>>>>" + " AND upper(A.UR_NO) LIKE '%"+ipUrIpDetail.getUrNo().trim().toUpperCase()+"%'");
 				}
 				if(!"".equals(ipUrIpDetail.getUrType()) && ipUrIpDetail.getUrType()!=null){
+
 				sql.append(" AND A.UR_TYPE ='"+ipUrIpDetail.getUrType().trim()+"'");
 				}
 				if(!"".equals(ipUrIpDetail.getReqName()) && ipUrIpDetail.getReqName()!=null){
+
 					sql.append(" AND upper(A.REQ_USER_ID) ='"+ipUrIpDetail.getReqName().toUpperCase().trim()+"'");
 				}
 				if(!"".equals(ipUrIpDetail.getUrStatus()) && ipUrIpDetail.getUrStatus()!=null){
+
 				sql.append(" AND upper(A.UR_STATUS) ='"+ipUrIpDetail.getUrStatus().trim()+"'");
 				}
 				if(!"".equals(ipUrIpDetail.getSubject()) && ipUrIpDetail.getSubject()!=null){
+
 				sql.append(" AND upper(A.SUBJECT) LIKE '%"+ipUrIpDetail.getSubject().toUpperCase().trim()+"%'"); 
 				}
 				if(!"".equals(ipUrIpDetail.getProjId())&& ipUrIpDetail.getProjId()!=null){
+
 				sql.append(" AND upper(A.PROJ_ID) LIKE '%"+ipUrIpDetail.getProjId().toUpperCase().trim()+"%'");
 				}
 				if(!"".equals(ipUrIpDetail.getProjName()) && ipUrIpDetail.getProjName()!=null){
+
 				sql.append(" AND upper(A.PROJ_NAME) LIKE '%"+ipUrIpDetail.getProjName().toUpperCase().trim()+"%'"); 
 				}
 				if(!"".equals(ipUrIpDetail.getReqDate()) && ipUrIpDetail.getReqDate()!=null){
@@ -574,9 +628,11 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 						e.printStackTrace();
 					}
 					sql.append(" AND TO_CHAR(A.REQ_DATE,'yyyyMMdd') >= '"+reqDate+"' "); 
+
 					sql.append(" AND TO_CHAR(A.REQ_DATE,'yyyyMMdd') <= '"+reqDateTo+"' "); 
 				}
 				if("2".equals(ipUrIpDetail.getOverSla())){
+
 				 sql.append(" AND A.OVER_SLA = 'Y'"); 
 				}
 		}
@@ -584,6 +640,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 			&& ("".equals(ipUrIpDetail.getProjName()) || ipUrIpDetail.getProjName()==null)) {
 			if("NC".equals(ipUrIpDetail.getUrType()) || IPFMUtils.ifBlank(ipUrIpDetail.getUrType(), "").trim().length()==0){
 				if(IPFMUtils.ifBlank(ipUrIpDetail.getUrType(), "").trim().length()==0){
+
 				 sql.append(" UNION ALL ");
 				}
 				sql.append(" SELECT A.UR_NO,A.UR_TYPE,A.REQ_SUBJECT SUBJECT,A.UR_STATUS,A.REQ_USER_ID,A.REQ_USER_NAME REQ_NAME,A.REQ_DATE,OVER_SLA,A.UR_STATUS_NAME ");	   
@@ -597,23 +654,25 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 					sql.append(" OR (A.UR_NO IN ( ");
 					sql.append(" SELECT DISTINCT t1.UR_NO ");
 					sql.append(" FROM IP_UR_ACTION t1 ");
-					sql.append(" WHERE INSTR(';'||t1.ACTION_USER_ID||';',';"+ipUser.getUserId()+";')>0");
+sql.append("WHERE INSTR( CONCAT(';', t1.ACTION_USER_ID, ';') ,' ;"+ipUser.getUserId()+";')>0"); /*DMAP Converted Line */
 					sql.append(" )) ");
 					sql.append(" OR (A.UR_NO IN ( ");
 					sql.append(" SELECT DISTINCT t2.UR_NO ");
 					sql.append(" FROM IP_UR_ACTION_HISTORY t2 ");
-					sql.append(" WHERE INSTR(';'||t2.ACTION_USER_ID||';',';"+ipUser.getUserId()+";')>0");
+sql.append("WHERE INSTR( CONCAT(';', t2.ACTION_USER_ID, ';') ,' ;"+ipUser.getUserId()+";')>0"); /*DMAP Converted Line */
 					sql.append(" )) ");
 					sql.append(" OR (A.REQ_USER_ID IN ( ");
 					sql.append(" SELECT DISTINCT t3.USER_ID ");
 					sql.append(" FROM IP_USER t3 ");
 					sql.append(" WHERE t3.MANAGER_ID='"+ipUser.getUserId()+"'");
 				    sql.append(" )) ");
+
 				    sql.append(" ) ");
 					
 				}
 				
 				if(!"".equals(ipUrIpDetail.getUrNo()) && ipUrIpDetail.getUrNo()!=null){
+
 					sql.append(" AND upper(A.UR_NO) LIKE '%"+ipUrIpDetail.getUrNo().trim().toUpperCase()+"%'");
 				}
 				if(!"".equals(ipUrIpDetail.getUrStatus()) && ipUrIpDetail.getUrStatus()!=null){
@@ -630,6 +689,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 //						
 //						//sql.append(" AND ((A.UR_STATUS = 'REJECT_PM') OR (A.UR_STATUS = 'WAIT_USER'))");
 //					}else{
+
 						sql.append(" AND A.UR_STATUS = '"+ipUrIpDetail.getUrStatus()+"' ");
 //					}
 //						if (ipUrIpDetail.getUrStatus()!=null && !ipUrIpDetail.getUrStatus().equalsIgnoreCase("DEL") && !ipUrIpDetail.getUrStatus().equalsIgnoreCase("WAIT_CONFIG")) {
@@ -649,9 +709,11 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 //					sql.append(" AND A.UR_NO IN (SELECT DISTINCT T.UR_NO FROM IP_UR_ACTION T WHERE T.UR_TYPE='NC' ) ");
 				}
 				if(!"".equals(ipUrIpDetail.getReqName()) && ipUrIpDetail.getReqName()!=null){
+
 					sql.append(" AND upper(A.REQ_USER_ID) ='"+ipUrIpDetail.getReqName().toUpperCase().trim()+"'");
 				}
 				if(!"".equals(ipUrIpDetail.getSubject()) && ipUrIpDetail.getSubject()!=null){
+
 					sql.append(" AND upper(A.REQ_SUBJECT) LIKE '%"+ipUrIpDetail.getSubject().toUpperCase().trim()+"%'");
 				}
 				if(!"".equals(ipUrIpDetail.getReqDate()) &&  ipUrIpDetail.getReqDate()!=null 
@@ -665,9 +727,11 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 						e.printStackTrace();
 					}
 					sql.append(" AND TO_CHAR(A.REQ_DATE,'yyyyMMdd') >= '"+reqDate+"' "); 
+
 					sql.append(" AND TO_CHAR(A.REQ_DATE,'yyyyMMdd') <= '"+reqDateTo+"' "); 
 				}
 				if("2".equals(ipUrIpDetail.getOverSla())){
+
 					 sql.append(" AND A.OVER_SLA = 'Y'"); 
 				}
 				
@@ -678,11 +742,13 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
         //sql.append(" left outer join ip_info i on (i.ip_address = r.level1_start) ");
          
   
-		sql.append(" where a.UR_NO is not null ");
+sql.append("where NULLIF(CAST(a.UR_NO AS text), '') IS NOT NULL"); /*DMAP Converted Line */
 		if(!"".equals(ipUrIpDetail.getHostName()) && ipUrIpDetail.getHostName()!=null){
+
 			sql.append(" and a.ur_no in (select i.ur_refer from ip_info i where upper(i.host_name) like upper('%"+ipUrIpDetail.getHostName()+"%')) ");
 		}
 		
+
 		sql.append(" ORDER BY 1,2,3 ");
 		
 		if(subUrPack.length()!=0)
@@ -1166,6 +1232,7 @@ public class HibernateIPUrIPDetailDao extends HibernateGenericDao<IpUrIpDetail> 
 			sql.append(sqlTemp);
 		}
 		System.out.println(sql.toString());
+
 		List dataList =  session.createSQLQuery(sql.toString()).list();
 		Iterator iter = dataList.iterator();
 		IpUrIpDetail objIPUrIpDetail;

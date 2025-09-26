@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ import th.co.ais.ipfm.domain.TempInbox;
 public class HibernateInboxDao extends HibernateGenericDao<TempInbox> implements InboxDao {
 
 	@Override
-	public List<TempInbox> findInbox(String userId, String title1, String title2, String title3, String urNo) throws Exception {
+	public List<TempInbox> findInbox(String userId, String title1, String title2, String title3, String urNo) throws Exception { // DMAP Comment : Dead Code Detected - The Following Method has no reference findInbox
 		Session session = getSessionFactory().getCurrentSession();
 		List<TempInbox> result = new ArrayList<TempInbox>();		
 		String sqlTitle1= "";
@@ -30,6 +31,14 @@ public class HibernateInboxDao extends HibernateGenericDao<TempInbox> implements
 					"where t.userId = '"+userId+"' " +
 					sqlTitle1+sqlTitle2+sqlTitle3+sqlUrNo +
 					"order by t.seq");
+/**
+DMAP TAG: Query converted: Identifier72
+DMAP ConvertedQuery - select t from TempInbox t  where t.userId = ' '  order by t.seq
+**/
+
+/**
+**/
+
 			result = session.createQuery(sql.toString()).list();
 			Hibernate.initialize(result);
 		}catch(Exception e) {
@@ -40,12 +49,17 @@ public class HibernateInboxDao extends HibernateGenericDao<TempInbox> implements
 	}
 
 	@Override
-	public String getNews() throws Exception{
+	public String getNews() throws Exception{ // DMAP Comment : Dead Code Detected - The Following Method has no reference getNews
 		List<String> newsList;
 		Session session = getSessionFactory().getCurrentSession();
 		try{
 			StringBuffer sql = new StringBuffer();
 			sql.append("SELECT T1.REF_DESC FROM IP_MASTER_TABLE T1 WHERE  T1.REF_TABLE='NEWS' AND T1.ACTIVE_STATUS=1 ORDER BY T1.REF_KEY DESC");
+/**
+DMAP TAG: Query converted but found same: Identifier71
+DMAP ConvertedQuery - SELECT T1.REF_DESC FROM IP_MASTER_TABLE T1 WHERE T1.REF_TABLE='NEWS' AND T1.ACTIVE_STATUS=1 ORDER BY T1.REF_KEY DESC
+**/
+
 			newsList = session.createSQLQuery(sql.toString()).list();
 			if (newsList!=null && newsList.size()>0) {
 				return newsList.get(0);
@@ -58,7 +72,7 @@ public class HibernateInboxDao extends HibernateGenericDao<TempInbox> implements
 	}
 
 	@Override
-	public Integer getWebCounter() throws Exception {
+	public Integer getWebCounter() throws Exception { // DMAP Comment : Dead Code Detected - The Following Method has no reference getWebCounter
 		// TODO Auto-generated method stub
 		return null;
 	}

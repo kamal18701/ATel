@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.util.ArrayList;
@@ -36,6 +37,15 @@ IPDelegateUserDao {
 		sql.append("and a.DELEGATE_USER_ID = b.USER_ID ");
 		sql.append("ORDER  BY DELEGATE_USER_ID ");
 		
+/**
+DMAP TAG: Query converted but found same: Identifier285
+DMAP DATA TYPE TIPS:
+start_date | DATE | TIMESTAMP WITHOUT TIME ZONE | JAVA.SQL.TIMESTAMP
+end_date | DATE | TIMESTAMP WITHOUT TIME ZONE | JAVA.SQL.TIMESTAMP
+
+DMAP ConvertedQuery - SELECT a.DELEGATE_USER_ID AS DELEGATE_USER_ID ,b.USER_NAME AS USER_NAME ,a.START_DATE AS START_DATE,a.end_date AS end_date  FROM IP_DELEGATE_USER a,IP_USER b  WHERE a.USER_ID = ' userId '  and a.DELEGATE_USER_ID = b.USER_ID  ORDER  BY DELEGATE_USER_ID 
+**/
+
 		List list = session.createSQLQuery(sql.toString()).addScalar("DELEGATE_USER_ID").addScalar("USER_NAME").addScalar("START_DATE")
 		.addScalar("end_date").list();
 		Iterator iter = list.iterator();
@@ -56,17 +66,27 @@ IPDelegateUserDao {
 	}
 
 	@Override
-	public String getCheckExistingData(IpDelegateUser ipDelegateUser,IpUser ipUser) throws DataAccessException {
+	public String getCheckExistingData(IpDelegateUser ipDelegateUser,IpUser ipUser) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getCheckExistingData
 		Session session = getSessionFactory().getCurrentSession();
+/**
+DMAP TAG: Query converted but found same: Identifier284
+DMAP ConvertedQuery - select 'Found' AS result from ip_delegate_user where user_id = ' ipUser.getUserId() ' and delegate_user_id = ' ipDelegateUser.getId().getDelegateUserId() ' 
+**/
+
 		String result =  (String) session.createSQLQuery("  select 'Found' AS  result  from ip_delegate_user where user_id = '"+ipUser.getUserId()+"' and delegate_user_id = '"+ipDelegateUser.getId().getDelegateUserId()+"' ")
 				.addScalar("result", Hibernate.STRING).uniqueResult();
 		return result;
 	}
 
 	@Override
-	public List<IpDelegateUser> deleteDelegate(String delegateUserId,String userId)throws DataAccessException {
+	public List<IpDelegateUser> deleteDelegate(String delegateUserId,String userId)throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference deleteDelegate
 		Session session = getSessionFactory().getCurrentSession();
-		SQLQuery sqlQuery  =  session.createSQLQuery(" DELETE IP_DELEGATE_USER where user_id = '"+userId+"' and delegate_user_id = '"+delegateUserId+"'");
+/**
+DMAP TAG: Query converted: Identifier283
+DMAP ConvertedQuery - DELETE FROM IP_DELEGATE_USER where user_id = ' userId ' and delegate_user_id = ' delegateUserId '
+**/
+
+SQLQuery sqlQuery = session.createSQLQuery("DELETE FROM IP_DELEGATE_USER where user_id = '"+userId+"' and delegate_user_id = '"+delegateUserId+"'"); /*DMAP Converted Line */
 		sqlQuery.executeUpdate();  
 		
 		List<IpDelegateUser> delegateDataList = getDelegateDataList(userId);
@@ -74,7 +94,7 @@ IPDelegateUserDao {
 	}
 
 	@Override
-	public List<IpDelegateUser> getDelegateAdminList(String userId)throws DataAccessException {
+	public List<IpDelegateUser> getDelegateAdminList(String userId)throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getDelegateAdminList
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpDelegateUser.class);
 		 criteria.add(Restrictions.eq("id.userId", userId));
@@ -85,7 +105,7 @@ IPDelegateUserDao {
 	}
 		
 	@Override
-	public void updateDelegate(IpDelegateUser ipDelegateUser,IpUser ipUser) throws DataAccessException {
+	public void updateDelegate(IpDelegateUser ipDelegateUser,IpUser ipUser) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference updateDelegate
 		Session session = getSessionFactory().getCurrentSession();
 		StringBuffer sql = new StringBuffer();
 		String startDate="";;
@@ -98,10 +118,20 @@ IPDelegateUserDao {
 			sql.append(" SET START_DATE = TO_DATE('"+startDate+"','dd/mm/yyyy')  ");
 			sql.append(" ,END_DATE = TO_DATE('"+endDate+"','dd/mm/yyyy') ");
 			sql.append(" ,UPDATE_BY = '"+ipUser.getUserId()+"' ");
-			sql.append(" ,UPDATE_DATE = TO_DATE(sysdate,'dd/mm/yyyy hh24:mi:ss') ");
+sql.append(",UPDATE_DATE = to_timestamp(statement_timestamp(),'dd / mm/yyyy hh24:mi:ss')"); /*DMAP Converted Line */
 			sql.append(" where user_id = '"+ipDelegateUser.getId().getUserId()+"' ");
 			sql.append(" and delegate_user_id = '"+ipDelegateUser.getId().getDelegateUserId()+"' ");
 			
+/**
+DMAP TAG: Query converted: Identifier282
+DMAP DATA TYPE TIPS:
+end_date | DATE | TIMESTAMP WITHOUT TIME ZONE | JAVA.SQL.TIMESTAMP
+start_date | DATE | TIMESTAMP WITHOUT TIME ZONE | JAVA.SQL.TIMESTAMP
+update_date | DATE | TIMESTAMP WITHOUT TIME ZONE | JAVA.SQL.TIMESTAMP
+
+DMAP ConvertedQuery - UPDATE IP_DELEGATE_USER  SET START_DATE = TO_DATE(' th.co.ais.ipfm.util.IPFMUtils.cnvDateToString(ipDelegateUser.getStartDate(), dd/mm/yyyy) ','dd/mm/yyyy')   ,END_DATE = TO_DATE(' th.co.ais.ipfm.util.IPFMUtils.cnvDateToString(ipDelegateUser.getEndDate(), dd/mm/yyyy) ','dd/mm/yyyy')   ,UPDATE_BY = ' ipUser.getUserId() '  ,UPDATE_DATE = to_timestamp(statement_timestamp(),'dd / mm/yyyy hh24:mi:ss') where user_id = ' ipDelegateUser.getId().getUserId() '   and delegate_user_id = ' ipDelegateUser.getId().getDelegateUserId() ' 
+**/
+
 			SQLQuery sqlQuery  =  session.createSQLQuery(sql.toString());
 			sqlQuery.executeUpdate();  
 			

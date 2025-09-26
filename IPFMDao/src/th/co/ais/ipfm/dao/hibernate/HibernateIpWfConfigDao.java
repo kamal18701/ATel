@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import org.hibernate.Criteria;
@@ -13,7 +14,7 @@ import th.co.ais.ipfm.domain1.IpWfConfig;
 public class HibernateIpWfConfigDao  extends HibernateGenericDao<IpWfConfig> implements IPWfConfigDao{
 
 	@Override
-	public IpWfConfig getIpWfConfig(String urType) throws DataAccessException {
+	public IpWfConfig getIpWfConfig(String urType) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getIpWfConfig
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpWfConfig.class);
 		criteria.add(Restrictions.eq("urType", urType));
@@ -21,7 +22,7 @@ public class HibernateIpWfConfigDao  extends HibernateGenericDao<IpWfConfig> imp
 	}
 	
 	@Override
-	public void updateIpWfConfig(IpWfConfig ipWfConfig,String userId) throws DataAccessException {
+	public void updateIpWfConfig(IpWfConfig ipWfConfig,String userId) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference updateIpWfConfig
 		Session session = getSessionFactory().getCurrentSession();
 		StringBuffer sql1 = new StringBuffer();
 		StringBuffer sql2 = new StringBuffer();
@@ -64,9 +65,29 @@ public class HibernateIpWfConfigDao  extends HibernateGenericDao<IpWfConfig> imp
 		sql4.append(" AND PM_TEAM = 'TNP' ");
 		sql4.append(" AND IMPACT_STATUS = 'Y' ");
 		
+/**
+DMAP TAG: Query converted but found same: Identifier362
+DMAP ConvertedQuery - UPDATE IP_WF_CONFIG  SET SLA = ' ipWfConfig.getCdnWithoutImpact() '   ,SMS_STATUS = ' ipWfConfig.getSmsStatus() '   ,SMS_MOBILE_NO_LIST = ' ipWfConfig.getSmsMobileNoList() '   ,UPDATE_BY = ' userId '  WHERE UR_TYPE = 'NC'   AND PM_TEAM = 'CDN'   AND IMPACT_STATUS = 'N' 
+**/
+
 		SQLQuery sqlQuery1  =  session.createSQLQuery(sql1.toString());
+/**
+DMAP TAG: Query converted but found same: Identifier361
+DMAP ConvertedQuery - UPDATE IP_WF_CONFIG  SET SLA = ' ipWfConfig.getCdnWithImpact() '   ,SMS_STATUS = ' ipWfConfig.getSmsStatus() '   ,SMS_MOBILE_NO_LIST = ' ipWfConfig.getSmsMobileNoList() '   ,UPDATE_BY = ' userId '  WHERE UR_TYPE = 'NC'   AND PM_TEAM = 'CDN'   AND IMPACT_STATUS = 'Y' 
+**/
+
 		SQLQuery sqlQuery2  =  session.createSQLQuery(sql2.toString());
+/**
+DMAP TAG: Query converted but found same: Identifier360
+DMAP ConvertedQuery - UPDATE IP_WF_CONFIG  SET SLA = ' ipWfConfig.getSlaTnpWithoutImpact() '   ,SMS_STATUS = ' ipWfConfig.getSmsStatus() '   ,SMS_MOBILE_NO_LIST = ' ipWfConfig.getSmsMobileNoList() '   ,UPDATE_BY = ' userId '  WHERE UR_TYPE = 'NC'   AND PM_TEAM = 'TNP'   AND IMPACT_STATUS = 'N' 
+**/
+
 		SQLQuery sqlQuery3  =  session.createSQLQuery(sql3.toString());
+/**
+DMAP TAG: Query converted but found same: Identifier359
+DMAP ConvertedQuery - UPDATE IP_WF_CONFIG  SET SLA = ' ipWfConfig.getSlaTnpWithImpact() '   ,SMS_STATUS = ' ipWfConfig.getSmsStatus() '   ,SMS_MOBILE_NO_LIST = ' ipWfConfig.getSmsMobileNoList() '   ,UPDATE_BY = ' userId '  WHERE UR_TYPE = 'NC'   AND PM_TEAM = 'TNP'   AND IMPACT_STATUS = 'Y' 
+**/
+
 		SQLQuery sqlQuery4  =  session.createSQLQuery(sql4.toString());
 		
 		sqlQuery1.executeUpdate();

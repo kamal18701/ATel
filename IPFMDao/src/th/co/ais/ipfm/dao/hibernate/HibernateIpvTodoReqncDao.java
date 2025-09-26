@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ import th.co.ais.ipfm.domain1.IpvTodoReqnc;
 public class HibernateIpvTodoReqncDao extends HibernateGenericDao<IpvTodoReqnc> implements IpvTodoReqncDao {
 
 	@Override
-	public List<IpvTodoReqnc> findTodoReqNC(String userId, String actionCode) throws Exception {
+	public List<IpvTodoReqnc> findTodoReqNC(String userId, String actionCode) throws Exception { // DMAP Comment : Dead Code Detected - The Following Method has no reference findTodoReqNC
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpvTodoReqnc> result = new ArrayList<IpvTodoReqnc>();
 		String actionCodeSql = "";
@@ -27,9 +28,14 @@ public class HibernateIpvTodoReqncDao extends HibernateGenericDao<IpvTodoReqnc> 
 		System.out.println("actionCode = "+actionCode);
 		sql.append("select distinct t from IpvTodoReqnc t "); 
 				//"where t.actionUserId = '"+userId+"' " + actionCodeSql +
-		sql.append(" where INSTR(';'|| t.actionUserId ||';' , ';'|| '"+userId+"' ||';' )> 0 " + actionCodeSql );
+sql.append("where INSTR( CONCAT(';', t.actionUserId , ';') , CONCAT(';', ' )"+userId+"' ||';' )> 0 " + actionCodeSql ); /*DMAP Converted Line */
 		sql.append("  order by " );
 		sql.append((actionCode==null?"":(actionCode.trim().equals("")?"":(actionCode.trim().equals("10")?("lastUpd asc, "):"")))+" t.colCode asc, t.urNo desc, t.subUrNo asc ");
+/**
+DMAP TAG: Query converted: Identifier65
+DMAP ConvertedQuery - select distinct t from IpvTodoReqnc t  where INSTR( CONCAT(';', t.actionUserId , ';') , CONCAT(';', ' )  userId ' ||';' )> 0    order by  (actionCode == null ? : actionCode.trim().equals() ? : actionCode.trim().equals(10) ? lastUpd asc, : )   t.colCode asc, t.urNo desc, t.subUrNo asc 
+**/
+
 		result = session.createQuery(sql.toString()).list();
 		Hibernate.initialize(result);
 		
@@ -37,7 +43,7 @@ public class HibernateIpvTodoReqncDao extends HibernateGenericDao<IpvTodoReqnc> 
 	}
 	
 
-	public List<IpvTodoReqnc> findTodoReqNCUserVerify(String userId, String actionCode) throws Exception {
+	public List<IpvTodoReqnc> findTodoReqNCUserVerify(String userId, String actionCode) throws Exception { // DMAP Comment : Dead Code Detected - The Following Method has no reference findTodoReqNCUserVerify
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpvTodoReqnc> result = new ArrayList<IpvTodoReqnc>();
 		String actionCodeSql = "";
@@ -51,6 +57,14 @@ public class HibernateIpvTodoReqncDao extends HibernateGenericDao<IpvTodoReqnc> 
 				//"where t.actionUserId = '"+userId+"' " + actionCodeSql +
 				"where INSTR(';'|| t.actionUserId ||';' , ';'|| '"+userId+"' ||';' )>0 " + actionCodeSql +
 				"order by t.colCode asc, t.urNo desc, t.subUrNo asc ");
+/**
+DMAP TAG: Query needs manual remediation: Identifier64
+DMAP ConvertedQuery - select distinct t from IpvTodoReqnc t  where INSTR( CONCAT(';', t.actionUserId , ';') , CONCAT(';', ' ) ' ||';' )>0  order by t.colCode asc, t.urNo desc, t.subUrNo asc 
+**/
+
+/**
+**/
+
 		result = session.createQuery(sql.toString()).list();
 		Hibernate.initialize(result);
 		
@@ -58,7 +72,7 @@ public class HibernateIpvTodoReqncDao extends HibernateGenericDao<IpvTodoReqnc> 
 	}
 	
 	@Override
-	public List<IpvTodoReqnc> findTodoReqNCDraft(String userId, String actionCode) throws Exception {
+	public List<IpvTodoReqnc> findTodoReqNCDraft(String userId, String actionCode) throws Exception { // DMAP Comment : Dead Code Detected - The Following Method has no reference findTodoReqNCDraft
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpvTodoReqnc> result = new ArrayList<IpvTodoReqnc>();
 		String actionCodeSql = "";
@@ -77,6 +91,14 @@ public class HibernateIpvTodoReqncDao extends HibernateGenericDao<IpvTodoReqnc> 
 				"and t.urNo = a.urNo "+
 				") "+
 				"order by t.colCode asc, t.urNo desc, t.subUrNo asc ");
+/**
+DMAP TAG: Query needs manual remediation: Identifier63
+DMAP ConvertedQuery - select distinct t from IpvTodoReqnc t  where INSTR( CONCAT(';', t.actionUserId , ';') , CONCAT(';', ' ) ' ||';' )>0  and t.created = (select max(a.created)  from IpvTodoReqnc a  where instr( CONCAT(';', a.actionUserId, ';') , CONCAT(';', ' ) '||';')>0  and a.colCode=' '  and t.urNo = a.urNo  )  order by t.colCode asc, t.urNo desc, t.subUrNo asc 
+**/
+
+/**
+**/
+
 		result = session.createQuery(sql.toString()).list();
 		Hibernate.initialize(result);
 		
@@ -84,7 +106,7 @@ public class HibernateIpvTodoReqncDao extends HibernateGenericDao<IpvTodoReqnc> 
 	}
 	
 	@Override
-	public List<IpvTodoReqnc> findTodoReqNCNoRemark(String userId, String actionCode) throws Exception {
+	public List<IpvTodoReqnc> findTodoReqNCNoRemark(String userId, String actionCode) throws Exception { // DMAP Comment : Dead Code Detected - The Following Method has no reference findTodoReqNCNoRemark
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpvTodoReqnc> result = new ArrayList<IpvTodoReqnc>();
 		String actionCodeSql = "";
@@ -108,6 +130,14 @@ public class HibernateIpvTodoReqncDao extends HibernateGenericDao<IpvTodoReqnc> 
 				"order by col_28_0_ asc, t.colCode asc, t.urNo desc, t.subUrNo asc ");
 //		result = session.createQuery(sql.toString()).list();
 		System.out.println("TEST ==> "+sql.toString());
+/**
+DMAP TAG: Query needs manual remediation: Identifier62
+DMAP ConvertedQuery - select distinct t.actionName,t.actionSeq,t.actionUser, t.actionUserId,t.callFunctionId,t.callMode ,t.colCode,t.created ,t.createdBy ,t.createUserName,t.lastUpd as lastUpd,t.lastUpdBy,t.olaDate,t.olaSts ,t.reqDate,t.reqUser,t.reqUserId ,t.slaDate ,t.slaSts,t.subject ,t.subUrNo ,t.subUrType ,t.title1,t.title2SubUr,t.title2Ur,t.urNo,t.urStatus,t.urType  , (select max(lastUpd) from IpUrActionHistory h where h.urNo = t.urNo and h.urStatus = 'APPROVE_OWNER') as col_28_0_  from IpvTodoReqnc t  where INSTR( CONCAT(';', t.actionUserId , ';') , CONCAT(';', ' ) ' ||';' )>0  order by col_28_0_ asc, t.colCode asc, t.urNo desc, t.subUrNo asc 
+**/
+
+/**
+**/
+
 		List result1 = session.createQuery(sql.toString()).list();
 		Iterator iter = result1.iterator();
 		int i=0;

@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ import th.co.ais.ipfm.domain1.IpvWatchUserReq;
 public class HibernateIpvWatchUserReqDao extends HibernateGenericDao<IpvWatchUserReq> implements IpvWatchUserReqDao {
 
 	@Override
-	public List<IpvWatchUserReq> findWatchUserReq(String userId) throws DataAccessException {
+	public List<IpvWatchUserReq> findWatchUserReq(String userId) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference findWatchUserReq
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpvWatchUserReq> result = new ArrayList<IpvWatchUserReq>();
 		StringBuffer sql = new StringBuffer();
@@ -24,6 +25,11 @@ public class HibernateIpvWatchUserReqDao extends HibernateGenericDao<IpvWatchUse
 				"t.reqUserId,t.urStatus,t.urType,t.callFunctionId,t.callMode,t.actionUser from IpvWatchUserReq t " +
 				"where t.reqUserId = '"+userId+"' " +
 				"order by t.urNo desc");
+/**
+DMAP TAG: Query converted but found same: Identifier69
+DMAP ConvertedQuery - select distinct t.title1,t.slaSts,t.urNo,t.subject,t.reqDate,t.slaDate,  t.reqUserId,t.urStatus,t.urType,t.callFunctionId,t.callMode,t.actionUser from IpvWatchUserReq t  where t.reqUserId = ' userId '  order by t.urNo desc
+**/
+
 		List result1 = session.createQuery(sql.toString()).list();
 		Iterator iter = result1.iterator();
 		int i=0;

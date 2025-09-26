@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.util.ArrayList;
@@ -18,22 +19,27 @@ public class HibernateIPRangeDao extends HibernateGenericDao<IPRange> implements
 
 	@SuppressWarnings({ "deprecation", "unchecked" })
 	@Override
-	public List<String> getIPVersionListByTier1TeamID(String tier1TeamID) throws DataAccessException {
+	public List<String> getIPVersionListByTier1TeamID(String tier1TeamID) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getIPVersionListByTier1TeamID
 		Session session = getSessionFactory().getCurrentSession();
+/**
+DMAP TAG: Query converted but found same: Identifier337
+DMAP ConvertedQuery - SELECT DISTINCT IP_VERSION FROM IP_RANGE WHERE TIER1_TEAM_ID=' tier1TeamID ' ORDER BY IP_VERSION
+**/
+
 		List<String> ipVersionList = session.createSQLQuery("SELECT DISTINCT IP_VERSION FROM IP_RANGE WHERE TIER1_TEAM_ID='"+tier1TeamID+"' ORDER BY IP_VERSION")
 		.addScalar("IP_VERSION", Hibernate.STRING).list();
 		return ipVersionList;
 	}
 
 	@Override
-	public int countSearch(IPRange ipRange) throws DataAccessException {
+	public int countSearch(IPRange ipRange) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference countSearch
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public List<IPRange> search(IPRange ipRange, int maxResult)
+	public List<IPRange> search(IPRange ipRange, int maxResult) // DMAP Comment : Dead Code Detected - The Following Method has no reference search
 			throws DataAccessException {
 		Session session = getSessionFactory().getCurrentSession();
 		
@@ -58,42 +64,60 @@ public class HibernateIPRangeDao extends HibernateGenericDao<IPRange> implements
 		sql.append(" UR_REFER, NETWORK, GATEWAY, ");
 		sql.append(" IP_TYPE, VIP, CREATE_BY, ");
 		sql.append(" ROW_ID, VERSION, NETWORK_TYPE_ID ");
-		sql.append(" FROM IP_RANGE ");
+sql.append(" FROM IP_RANGE "); /*DMAP Converted Line */
 		sql.append(" WHERE ACTIVE_STATUS='1' ");
 		
 		if(!"".equals(ipRange.getIpVersion())){
+/**
+DMAP TAG: Query needs manual remediation: Identifier336
+DMAP ConvertedQuery - SELECT   RANG_ID, GROUP_ID, IP_VERSION,   RANG_ID, GROUP_ID, IP_VERSION,   IP_CLASS, RANG_IP_ST, RANG_IP_ED,   ST_IP_1, ST_IP_2, ST_IP_3,   ST_IP_4, ST_IP_5, ST_IP_6,   ED_IP_1, ED_IP_2, ED_IP_3,   ED_IP_4, ED_IP_5, ED_IP_6,   RANG_DESC, ACTIVE_STATUS, COMPANY_ID,   COMPANY_NAME, TOTAL_IP, TOTAL_ASSIGN_T3,   TOTAL_USED, TOTAL_RESERVED, TIER2_ID,   TIER1_TEAM_ID, TIER2_TEAM_ID, VLAN_ID,   DNS_NAME, EFFECTIVE_DATE, EXPIRED_DATE,   LOCATION_ID, LOCATION_NAME, NETWORK_ZONE_ID,   NETWORK_ZONE_NAME, NETWORK_TYPE_NAME, SUBMASK,   UR_REFER, NETWORK, GATEWAY,   IP_TYPE, VIP, CREATE_BY,   ROW_ID, VERSION, NETWORK_TYPE_ID   FROM IP_RANGE  WHERE ACTIVE_STATUS='1'   AND IP_VERSION =  ipRange.getIpVersion()  
+**/
+
+/**
+**/
+
 			sql.append(" AND IP_VERSION = "+ipRange.getIpVersion()+" ");
 		}
 		if(ipRange.getIpClass()!=null){
+
 			sql.append(" AND IP_CLASS = "+ipRange.getIpClass()+" ");
 		}
 		if(ipRange.getCompanyId()!=null){
+
 			sql.append(" AND COMPANY_ID = "+ipRange.getCompanyId()+" ");
 		}
 		if(!"".equals(ipRange.getGrpId())){
+
 			sql.append(" AND GROUP_ID = "+ipRange.getGrpId()+" ");
 		}
 		if("6".equals(ipRange.getIpVersion())){
 			
 			if(!"".equals(ipRange.getStIp1())){
+
 				sql.append(" AND (ST_IP_1="+ipRange.getStIp1()+" AND ED_IP_1="+ipRange.getStIp1()+") ");
 			}
 			if(!"".equals(ipRange.getStIp2())){
+
 				sql.append(" AND (ST_IP_2="+ipRange.getStIp2()+" AND ED_IP_2="+ipRange.getStIp2()+") ");
 			}
 			if(!"".equals(ipRange.getStIp3())){
+
 				sql.append(" AND (ST_IP_3="+ipRange.getStIp3()+" AND ED_IP_3="+ipRange.getStIp3()+") ");
 			}
 			if(!"".equals(ipRange.getStIp4())){
+
 				sql.append(" AND (ST_IP_4="+ipRange.getStIp4()+" AND ED_IP_4="+ipRange.getStIp4()+") ");
 			}
 			if(!"".equals(ipRange.getStIp5())){
+
 				sql.append(" AND (ST_IP_5="+ipRange.getStIp5()+" AND ED_IP_5="+ipRange.getStIp5()+") ");
 			}
 			if(!"".equals(ipRange.getStIp6())){
+
 				sql.append(" AND (ST_IP_6="+ipRange.getStIp6()+") ");
 			}
 			if(!"".equals(ipRange.getStIp1())){
+
 				sql.append(" AND (ED_IP_6="+ipRange.getStIp1()+") ");
 			}
 			
@@ -117,24 +141,31 @@ public class HibernateIPRangeDao extends HibernateGenericDao<IPRange> implements
 		}
 		  
 		   if(ipRange.getTier2TeamId()!=null){
+
 			   sql.append(" AND TIER2_TEAM_ID = "+ipRange.getGrpId()+" ");
 		   }
 		   if(!"".equals(ipRange.getLocationId())){
+
 			   sql.append(" AND LOCATION_ID = "+ipRange.getLocationId()+" "); 
 		   }
 		   if(ipRange.getEffDate()!=null){
+
 			   sql.append(" AND EFFECTIVE_DATE>="+ipRange.getEffDate()+" "); 
 		   }
 		   if(ipRange.getExpDate()!=null){
+
 			   sql.append(" AND EXPIRED_DATE>="+ipRange.getExpDate()+" "); 
 		   }
 		   if(ipRange.getNetworkTypeId()!=null){
+
 			   sql.append(" AND NETWORK_TYPE_ID="+ipRange.getNetworkTypeId()+" "); 
 		   }
 		   if(ipRange.getNetworkZoneId()!=null){
+
 			   sql.append(" AND NETWORK_ZONE_ID=="+ipRange.getNetworkZoneId()+" "); 
 		   }
 		   if(!"".equals(ipRange.getUrRefer())){
+
 			   sql.append(" AND UR_REFER="+ipRange.getUrRefer()+" "); 
 		   }
 		   
@@ -261,7 +292,7 @@ public class HibernateIPRangeDao extends HibernateGenericDao<IPRange> implements
 	}
 	
 	@Override
-	public List<IPRange> search(IPRange ipRange)
+	public List<IPRange> search(IPRange ipRange) // DMAP Comment : Dead Code Detected - The Following Method has no reference search
 			throws DataAccessException {
 		
 		Session session = getSessionFactory().getCurrentSession();
@@ -291,38 +322,56 @@ public class HibernateIPRangeDao extends HibernateGenericDao<IPRange> implements
 		sql.append(" WHERE ACTIVE_STATUS='1' ");
 		
 		if(!"".equals(ipRange.getIpVersion())){
+/**
+DMAP TAG: Query converted but found same: Identifier318
+DMAP ConvertedQuery - SELECT   RANG_ID, GROUP_ID, IP_VERSION,   RANG_ID, GROUP_ID, IP_VERSION,   IP_CLASS, RANG_IP_ST, RANG_IP_ED,   ST_IP_1, ST_IP_2, ST_IP_3,   ST_IP_4, ST_IP_5, ST_IP_6,   ED_IP_1, ED_IP_2, ED_IP_3,   ED_IP_4, ED_IP_5, ED_IP_6,   RANG_DESC, ACTIVE_STATUS, COMPANY_ID,   COMPANY_NAME, TOTAL_IP, TOTAL_ASSIGN_T3,   TOTAL_USED, TOTAL_RESERVED, TIER2_ID,   TIER1_TEAM_ID, TIER2_TEAM_ID, VLAN_ID,   DNS_NAME, EFFECTIVE_DATE, EXPIRED_DATE,   LOCATION_ID, LOCATION_NAME, NETWORK_ZONE_ID,   NETWORK_ZONE_NAME, NETWORK_TYPE_NAME, SUBMASK,   UR_REFER, NETWORK, GATEWAY,   IP_TYPE, VIP, CREATE_BY,   ROW_ID, VERSION, NETWORK_TYPE_ID  FROM IP_RANGE  WHERE ACTIVE_STATUS='1'   AND IP_VERSION =  ipRange.getIpVersion()  
+**/
+
+/**
+**/
+
 			sql.append(" AND IP_VERSION = "+ipRange.getIpVersion()+" ");
 		}
 		if(ipRange.getIpClass()!=null){
+
 			sql.append(" AND IP_CLASS = "+ipRange.getIpClass()+" ");
 		}
 		if(ipRange.getCompanyId()!=null){
+
 			sql.append(" AND COMPANY_ID = "+ipRange.getCompanyId()+" ");
 		}
 		if(!"".equals(ipRange.getGrpId())){
+
 			sql.append(" AND GROUP_ID = "+ipRange.getGrpId()+" ");
 		}
 		if("6".equals(ipRange.getIpVersion())){
 			
 			if(!"".equals(ipRange.getStIp1())){
+
 				sql.append(" AND (ST_IP_1="+ipRange.getStIp1()+" AND ED_IP_1="+ipRange.getStIp1()+") ");
 			}
 			if(!"".equals(ipRange.getStIp2())){
+
 				sql.append(" AND (ST_IP_2="+ipRange.getStIp2()+" AND ED_IP_2="+ipRange.getStIp2()+") ");
 			}
 			if(!"".equals(ipRange.getStIp3())){
+
 				sql.append(" AND (ST_IP_3="+ipRange.getStIp3()+" AND ED_IP_3="+ipRange.getStIp3()+") ");
 			}
 			if(!"".equals(ipRange.getStIp4())){
+
 				sql.append(" AND (ST_IP_4="+ipRange.getStIp4()+" AND ED_IP_4="+ipRange.getStIp4()+") ");
 			}
 			if(!"".equals(ipRange.getStIp5())){
+
 				sql.append(" AND (ST_IP_5="+ipRange.getStIp5()+" AND ED_IP_5="+ipRange.getStIp5()+") ");
 			}
 			if(!"".equals(ipRange.getStIp6())){
+
 				sql.append(" AND (ST_IP_6="+ipRange.getStIp6()+") ");
 			}
 			if(!"".equals(ipRange.getStIp1())){
+
 				sql.append(" AND (ED_IP_6="+ipRange.getStIp1()+") ");
 			}
 			
@@ -346,24 +395,31 @@ public class HibernateIPRangeDao extends HibernateGenericDao<IPRange> implements
 		}
 		  
 		   if(ipRange.getTier2TeamId()!=null){
+
 			   sql.append(" AND TIER2_TEAM_ID = "+ipRange.getGrpId()+" ");
 		   }
 		   if(!"".equals(ipRange.getLocationId())){
+
 			   sql.append(" AND LOCATION_ID = "+ipRange.getLocationId()+" "); 
 		   }
 		   if(ipRange.getEffDate()!=null){
+
 			   sql.append(" AND EFFECTIVE_DATE>="+ipRange.getEffDate()+" "); 
 		   }
 		   if(ipRange.getExpDate()!=null){
+
 			   sql.append(" AND EXPIRED_DATE>="+ipRange.getExpDate()+" "); 
 		   }
 		   if(ipRange.getNetworkTypeId()!=null){
+
 			   sql.append(" AND NETWORK_TYPE_ID="+ipRange.getNetworkTypeId()+" "); 
 		   }
 		   if(ipRange.getNetworkZoneId()!=null){
+
 			   sql.append(" AND NETWORK_ZONE_ID=="+ipRange.getNetworkZoneId()+" "); 
 		   }
 		   if(!"".equals(ipRange.getUrRefer())){
+
 			   sql.append(" AND UR_REFER="+ipRange.getUrRefer()+" "); 
 		   }
 		   
@@ -489,7 +545,7 @@ public class HibernateIPRangeDao extends HibernateGenericDao<IPRange> implements
 		return ipRangeList;
 	}
 	
-	public List<Map> checkIPRange(String ipVersion, String mask, String effectiveDate, String expireDate) throws DataAccessException {
+	public List<Map> checkIPRange(String ipVersion, String mask, String effectiveDate, String expireDate) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference checkIPRange
 		//Map key
 		//1. result
 		//2. errorMsg

@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.math.BigDecimal;
@@ -17,8 +18,13 @@ import th.co.ais.ipfm.domain1.IpSubUrAttachmentDto;
 public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAttachment> implements IPSubUrAttachmentDao{
 
 	@Override
-	public void deleteIpUrAttachment(String urNo,String fileName, String catagory){
+	public void deleteIpUrAttachment(String urNo,String fileName, String catagory){ // DMAP Comment : Dead Code Detected - The Following Method has no reference deleteIpUrAttachment
 		Session session = getSessionFactory().getCurrentSession();
+/**
+DMAP TAG: Query converted but found same: Identifier371
+DMAP ConvertedQuery - DELETE FROM IP_SUB_UR_ATTACHMENT WHERE UR_NO =' urNo ' and FILE_NAME = ' fileName ' and CATEGORY = ' catagory '
+**/
+
 		SQLQuery sqlQuery  =  session.createSQLQuery(" DELETE  FROM IP_SUB_UR_ATTACHMENT WHERE UR_NO ='"+urNo+"' and FILE_NAME = '"+fileName+"' and CATEGORY = '"+catagory+"'");
 		sqlQuery.executeUpdate();  
 	}
@@ -26,16 +32,21 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
 
 	@SuppressWarnings("deprecation")
 	@Override
-	public BigDecimal getSeqNo(String urNo, String catagory) {
+	public BigDecimal getSeqNo(String urNo, String catagory) { // DMAP Comment : Dead Code Detected - The Following Method has no reference getSeqNo
 		Session session = getSessionFactory().getCurrentSession();
-		String seqNo =  (String) session.createSQLQuery("SELECT NVL(MAX(SEQ),0)+1 as NEWSEQ FROM IP_SUB_UR_ATTACHMENT WHERE UR_NO='"+urNo+"'  and CATEGORY = '"+catagory+"'")
+/**
+DMAP TAG: Query converted: Identifier370
+DMAP ConvertedQuery - SELECT coalesce(MAX(SEQ), 0)+1 as NEWSEQ FROM IP_SUB_UR_ATTACHMENT WHERE UR_NO=' urNo '  and CATEGORY = ' catagory '
+**/
+
+String seqNo = (String) session.createSQLQuery("SELECT NVL(MAX(SEQ),0)+1 as NEWSEQ FROM IP_SUB_UR_ATTACHMENT WHERE UR_NO='"+urNo+"'  and CATEGORY = '"+catagory+"'") /*DMAP Converted Line */
 				.addScalar("NEWSEQ", Hibernate.STRING).uniqueResult();
 		return new BigDecimal(seqNo);
 	}
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public IpSubUrAttachment findByFileName(String urNo,String filename, String catagory) {
+	public IpSubUrAttachment findByFileName(String urNo,String filename, String catagory) { // DMAP Comment : Dead Code Detected - The Following Method has no reference findByFileName
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpSubUrAttachment.class);
 		criteria.add(Restrictions.eq("id.urNo", urNo));
@@ -50,7 +61,7 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public List<IpSubUrAttachment> findByUrNo(String urNo) {
+	public List<IpSubUrAttachment> findByUrNo(String urNo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference findByUrNo
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpSubUrAttachment.class);
 		criteria.add(Restrictions.eq("id.urNo", urNo));
@@ -61,7 +72,7 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public List<IpSubUrAttachment> getIpUrAttachmentList(String urNo){
+	public List<IpSubUrAttachment> getIpUrAttachmentList(String urNo){ // DMAP Comment : Dead Code Detected - The Following Method has no reference getIpUrAttachmentList
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpSubUrAttachment.class);
 		criteria.add(Restrictions.eq("id.urNo", urNo));
@@ -71,7 +82,7 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
 
 
 	@Override
-	public String findSubUrByUrNoAndSeq(String urNo, String seq) {
+	public String findSubUrByUrNoAndSeq(String urNo, String seq) { // DMAP Comment : Dead Code Detected - The Following Method has no reference findSubUrByUrNoAndSeq
 		// select wm_concat(sub_ur_no) as subUrNo from IP_SUB_UR_ATTACHMENT where ur_no = 'IP2011-000375' and seq = '1';
 		return null;
 	}
@@ -79,7 +90,7 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public IpSubUrAttachment findAttachmentSubUr(String urNo, String filename,String catagory) {
+	public IpSubUrAttachment findAttachmentSubUr(String urNo, String filename,String catagory) { // DMAP Comment : Dead Code Detected - The Following Method has no reference findAttachmentSubUr
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpSubUrAttachment.class);
 		criteria.add(Restrictions.eq("id.urNo", urNo));
@@ -93,7 +104,7 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
 
 	@SuppressWarnings("unchecked")
 	@Override
-	public List<IpSubUrAttachment> getIpUrAttachment(String urNo,String subUrNo, String status, String createBy) {
+	public List<IpSubUrAttachment> getIpUrAttachment(String urNo,String subUrNo, String status, String createBy) { // DMAP Comment : Dead Code Detected - The Following Method has no reference getIpUrAttachment
 
 		Session session = getSessionFactory().getCurrentSession();
 		Criteria criteria = session.createCriteria(IpSubUrAttachment.class);
@@ -108,8 +119,13 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
 
 
 	@Override
-	public void deleteIpUrAttachmentSubmit(String urNo, String subUrNo,String status, String createBy) {
+	public void deleteIpUrAttachmentSubmit(String urNo, String subUrNo,String status, String createBy) { // DMAP Comment : Dead Code Detected - The Following Method has no reference deleteIpUrAttachmentSubmit
 		Session session = getSessionFactory().getCurrentSession();
+/**
+DMAP TAG: Query converted but found same: Identifier369
+DMAP ConvertedQuery - DELETE FROM IP_SUB_UR_ATTACHMENT WHERE UR_NO =' urNo ' and SUB_UR_NO = ' subUrNo ' and UR_STATUS = ' status ' and CREATE_BY = ' createBy '
+**/
+
 		SQLQuery sqlQuery  =  session.createSQLQuery(" DELETE  FROM IP_SUB_UR_ATTACHMENT WHERE UR_NO ='"+urNo+"' and SUB_UR_NO = '"+subUrNo+"' and UR_STATUS = '"+status+"' and CREATE_BY = '"+createBy+"'");
 		sqlQuery.executeUpdate();  
 	
@@ -117,7 +133,7 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
 
 
 	@Override
-	public List<IpSubUrAttachmentDto> getByUrNo(String urNo) {
+	public List<IpSubUrAttachmentDto> getByUrNo(String urNo) { // DMAP Comment : Dead Code Detected - The Following Method has no reference getByUrNo
 		List<IpSubUrAttachmentDto> result = new ArrayList<IpSubUrAttachmentDto>();
 		Session session = getSessionFactory().getCurrentSession();
 		StringBuffer qry = new StringBuffer();
@@ -140,6 +156,11 @@ public class HibernateIPSubUrAttachmentDao extends HibernateGenericDao<IpSubUrAt
  		qry.append("  ur_status, ");
  		qry.append("  sub_ur_status ");
 		
+/**
+DMAP TAG: Query converted but found same: Identifier368
+DMAP ConvertedQuery - select ur_no,    create_by,    category,    file_location,    file_name,    ur_status,    sub_ur_status,    '' as action,    WM_CONCAT(sub_ur_no) as sub_Ur_No  from ip_sub_ur_attachment  where ur_no = ' urNo '   group by ur_no,    create_by,    category,    file_location,    file_name,    ur_status,    sub_ur_status 
+**/
+
  		result  =  session.createSQLQuery(qry.toString()).addEntity(IpSubUrAttachmentDto.class).list();
  		return result;
 	}

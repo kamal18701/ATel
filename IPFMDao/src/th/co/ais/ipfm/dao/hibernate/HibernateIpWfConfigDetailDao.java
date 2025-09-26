@@ -1,3 +1,4 @@
+ /* This application remediation was done for embedded Oracle SQL to make it compatible with PostgreSQL with Newt DMAP Version: v9.2.0.0_v8.5.0.5 on Date: 26-Sep-2025 */
 package th.co.ais.ipfm.dao.hibernate;
 
 import java.math.BigDecimal;
@@ -21,14 +22,23 @@ import th.co.ais.ipfm.domain1.IpWfConfigDetailId;
 public class HibernateIpWfConfigDetailDao  extends HibernateGenericDao<IpWfConfigDetail> implements IPUrWfConfigDetailDao{
 
 	@Override
-	public List<IpWfConfigDetail> getIpWfConfigDetailList(String urType) throws DataAccessException {
+	public List<IpWfConfigDetail> getIpWfConfigDetailList(String urType) throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference getIpWfConfigDetailList
 		Session session = getSessionFactory().getCurrentSession();
 		List<IpWfConfigDetail> result = new ArrayList<IpWfConfigDetail>();
 	
 		StringBuffer sql = new StringBuffer();
 		sql.append("Select NODE_ID, UR_TYPE, ROW_ID,NODE_DESC, OLA, EMAIL_STATUS, VERSION, CREATE_DATE, CREATE_BY, UPDATE_BY, UPDATE_DATE   FROM  IP_WF_CONFIG_DETAIL "); 
 		sql.append("WHERE  UR_TYPE ='"+urType+"' ");
-		sql.append("ORDER BY to_number(substr(NODE_ID,2)) ");
+sql.append("ORDER BY (oracle.substrCAST((CAST(NODE_ID AS numeric), 2) AS numeric))"); /*DMAP Converted Line */
+/**
+DMAP TAG: Query needs manual remediation: Identifier2
+DMAP DATA TYPE TIPS:
+update_date | DATE | TIMESTAMP WITHOUT TIME ZONE | JAVA.SQL.TIMESTAMP
+create_date | DATE | TIMESTAMP WITHOUT TIME ZONE | JAVA.SQL.TIMESTAMP
+
+DMAP ConvertedQuery - Select NODE_ID, UR_TYPE, ROW_ID,NODE_DESC, OLA, EMAIL_STATUS, VERSION, CREATE_DATE, CREATE_BY, UPDATE_BY, UPDATE_DATE FROM IP_WF_CONFIG_DETAIL  WHERE UR_TYPE =' urType '  ORDER BY (oracle.substrCAST((CAST(NODE_ID AS numeric), 2) AS numeric)) 
+**/
+
 		List list = session.createSQLQuery(sql.toString()).addScalar("NODE_ID").addScalar("UR_TYPE").addScalar("ROW_ID")
 		.addScalar("NODE_DESC").addScalar("OLA").addScalar("EMAIL_STATUS").addScalar("VERSION").addScalar("CREATE_DATE").addScalar("CREATE_BY").addScalar("UPDATE_BY").addScalar("UPDATE_DATE").list();
 		Iterator iter = list.iterator();
@@ -54,8 +64,13 @@ public class HibernateIpWfConfigDetailDao  extends HibernateGenericDao<IpWfConfi
 	}
 	
 	@Override
-	public int  maxOla() throws DataAccessException {
+	public int  maxOla() throws DataAccessException { // DMAP Comment : Dead Code Detected - The Following Method has no reference maxOla
 		Session session = getSessionFactory().getCurrentSession();
+/**
+DMAP TAG: Query converted but found same: Identifier1
+DMAP ConvertedQuery - SELECT MAX(OLA) AS maxOla FROM IP_WF_CONFIG_DETAIL WHERE UR_TYPE = 'NC' AND STEP >= 500 AND STEP <600
+**/
+
 		Integer  maxOla =  (Integer) session.createSQLQuery("SELECT MAX(OLA) AS maxOla  FROM IP_WF_CONFIG_DETAIL  WHERE UR_TYPE = 'NC' AND STEP >= 500 AND STEP <600")
 				.addScalar("maxOla", Hibernate.INTEGER).uniqueResult();
 		return maxOla;
